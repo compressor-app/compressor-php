@@ -5,3 +5,20 @@ parameters:
         - tests
     # Arguments are documented with PHPDoc shapes but still validated at runtime.
     treatPhpDocTypesAsCertain: false
+
+    # The SDK runs on Guzzle 7 and 8, whose type declarations differ. These
+    # are reported under one of the two only.
+    reportUnmatchedIgnoredErrors: false
+    ignoreErrors:
+        -
+            identifier: argument.type
+            message: '#ClientInterface::request\(\)#'
+            path: src/Internal/Transport.php
+        -
+            identifier: argument.type
+            message: '#Middleware::history\(\)#'
+            path: tests/TestCase.php
+        -
+            identifier: arguments.count
+            message: '#ConnectException constructor#'
+            path: tests/ErrorsTest.php

@@ -141,9 +141,28 @@ final class ErrorsTest extends TestCase
         $failure = new ConnectException(
             'cURL error 28: Operation timed out after 30001 milliseconds',
             new Request('GET', 'https://api.test'),
-            null,
-            ['errno' => 28],
         );
+        $client = $this->client([$failure], maxRetries: 0);
+
+        $this->expectException(TimeoutException::class);
+        $client->account->get();
+    }
+
+    /**
+     * Guzzle 7 reports a timeout through the cURL error number, Guzzle 8
+     * through the class of the exception. Neither needs the message.
+     */
+    public function testTimeoutIsRecognisedWithoutItsMessage(): void
+    {
+        $request = new Request('GET', 'https://api.test');
+
+        if (class_exists(\GuzzleHttp\Exception\NetworkTimeoutException::class)) {
+            $failure = new \GuzzleHttp\Exception\NetworkTimeoutException('The transfer stalled', $request);
+        } else {
+            // The fourth argument is the handler context of Guzzle 7.
+            $failure = new ConnectException('The transfer stalled', $request, null, ['errno' => 28]);
+        }
+
         $client = $this->client([$failure], maxRetries: 0);
 
         $this->expectException(TimeoutException::class);

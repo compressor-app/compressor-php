@@ -12,9 +12,7 @@ use Compressor\Exception\ConnectionException;
 use Compressor\Exception\TimeoutException;
 use GuzzleHttp\Client as GuzzleClient;
 use GuzzleHttp\ClientInterface;
-use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Exception\GuzzleException;
-use GuzzleHttp\Exception\RequestException;
 use Psr\Http\Message\ResponseInterface;
 
 /**
@@ -147,8 +145,10 @@ final class Transport
             try {
                 $response = $this->http->request($method, $url, $options);
             } catch (GuzzleException $e) {
-                $response = $e instanceof RequestException ? $e->getResponse() : null;
-                if ($response === null) {
+                // With http_errors off Guzzle throws only when there is no usable
+                // response. Guzzle 7 and 8 name these exceptions differently.
+                $response = method_exists($e, 'getResponse') ? $e->getResponse() : null;
+                if (!$response instanceof ResponseInterface) {
                     $error = self::connectionError($e, $timeout);
                     if ($attempt >= $maxRetries) {
                         throw $error;
@@ -249,13 +249,16 @@ final class Transport
 
     private static function connectionError(GuzzleException $e, float $timeout): ConnectionException
     {
-        $errno = null;
-        if ($e instanceof ConnectException || $e instanceof RequestException) {
-            $errno = $e->getHandlerContext()['errno'] ?? null;
-        }
+        // Guzzle 7 carries the cURL error number; 28 is CURLE_OPERATION_TIMEDOUT.
+        $context = method_exists($e, 'getHandlerContext') ? $e->getHandlerContext() : null;
+        $errno = is_array($context) ? ($context['errno'] ?? null) : null;
 
-        // 28 is CURLE_OPERATION_TIMEDOUT.
-        if ($errno === 28 || stripos($e->getMessage(), 'timed out') !== false) {
+        // Guzzle 8 has exception classes for timeouts instead.
+        $timedOut = $errno === 28
+            || str_ends_with($e::class, 'TimeoutException')
+            || stripos($e->getMessage(), 'timed out') !== false;
+
+        if ($timedOut) {
             return new TimeoutException(sprintf('The request timed out after %s seconds.', $timeout + 0), $e);
         }
 

@@ -10,7 +10,7 @@ Compress, convert and resize images, video, audio, documents and other files.
 ## Requirements
 
 - PHP 8.1 or newer, with the `json` extension
-- [Guzzle](https://docs.guzzlephp.org) 7 (installed by Composer)
+- [Guzzle](https://docs.guzzlephp.org) 7 or 8 (installed by Composer)
 
 ## Install
 
