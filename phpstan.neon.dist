@@ -1,0 +1,7 @@
+parameters:
+    level: max
+    paths:
+        - src
+        - tests
+    # Arguments are documented with PHPDoc shapes but still validated at runtime.
+    treatPhpDocTypesAsCertain: false
