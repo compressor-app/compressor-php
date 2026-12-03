@@ -349,6 +349,10 @@ The SDK follows the API one to one, so the API documentation is also the referen
 | Images, video, audio, documents | [Images](https://compressor.app/docs/api/processing/images), [Video](https://compressor.app/docs/api/processing/video), [Audio](https://compressor.app/docs/api/processing/audio), [Documents](https://compressor.app/docs/api/processing/documents) |
 | Saving results to your own bucket | [External Storage](https://compressor.app/docs/api/storage/aws-s3) |
 
+## Laravel
+
+Laravel applications have a package of their own, built on this SDK: [compressor-laravel](https://github.com/compressor-app/compressor-laravel). It adds a facade, compression of files on filesystem disks, queued jobs, a webhook route with events and a testing fake.
+
 ## Other SDKs
 
 - [Node.js / TypeScript](https://github.com/compressor-app/compressor-node)
