@@ -358,6 +358,7 @@ Laravel applications have a package of their own, built on this SDK: [compressor
 - [Node.js / TypeScript](https://github.com/compressor-app/compressor-node)
 - [Python](https://github.com/compressor-app/compressor-python)
 - [Go](https://github.com/compressor-app/compressor-go)
+- [Ruby](https://github.com/compressor-app/compressor-ruby)
 
 Any other language can call the API directly; see the [documentation](https://compressor.app/docs/api/getting-started) or generate a client from the [OpenAPI description](https://compressor.app/openapi.yaml).
 
