@@ -162,7 +162,7 @@ $client->fetch('https://www.example.com/movie.mp4', [
 ]);
 ```
 
-Verify each delivery with the webhook signing secret of your account (API Keys page of the
+Verify each delivery with the webhook signing secret of your account (Webhooks page of the
 dashboard). `Webhook::verify()` needs no client and no API key. Pass the raw request body,
 exactly as received.
 
