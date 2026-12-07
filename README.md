@@ -1,11 +1,11 @@
 # Compressor PHP SDK
 
+[![Packagist](https://img.shields.io/packagist/v/compressor-app/compressor-php.svg)](https://packagist.org/packages/compressor-app/compressor-php) [![CI](https://github.com/compressor-app/compressor-php/actions/workflows/ci.yml/badge.svg)](https://github.com/compressor-app/compressor-php/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 The official PHP SDK for the [Compressor API](https://compressor.app/docs/api/getting-started).
 Compress, convert and resize images, video, audio, documents and other files.
 
 [Documentation](https://compressor.app/docs/api/getting-started) · [SDK guide](https://compressor.app/docs/api/sdks) · [OpenAPI description](https://compressor.app/openapi.yaml) · [API keys](https://app.compressor.app) · [Help](https://compressor.app/help)
-
-> **Status:** 0.1.0, a pre-release. It is not on Packagist yet, and the interface may still change before 1.0.0.
 
 ## Requirements
 
