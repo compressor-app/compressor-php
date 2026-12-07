@@ -31,7 +31,7 @@ use Psr\Http\Message\StreamInterface;
  */
 final class Client
 {
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.1.0'; // x-release-please-version
     public const DEFAULT_BASE_URL = 'https://api.compressor.app';
     public const DEFAULT_MAX_RETRIES = 2;
 
