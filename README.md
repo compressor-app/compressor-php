@@ -2,6 +2,8 @@
 
 [![Packagist](https://img.shields.io/packagist/v/compressor-app/compressor-php.svg)](https://packagist.org/packages/compressor-app/compressor-php) [![CI](https://github.com/compressor-app/compressor-php/actions/workflows/ci.yml/badge.svg)](https://github.com/compressor-app/compressor-php/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+> **Try Compressor free.** Every account starts with 200 MB of compression and full API access. No credit card needed. [Create a free account](https://app.compressor.app/signup?utm_source=github&utm_medium=readme&utm_campaign=compressor-php)
+
 The official PHP SDK for the [Compressor API](https://compressor.app/docs/api/getting-started).
 Compress, convert and resize images, video, audio, documents and other files.
 
