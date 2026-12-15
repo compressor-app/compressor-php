@@ -25,7 +25,7 @@ final class ClientTest extends TestCase
         self::assertSame('https://api.test/v1/account', (string) $request->getUri());
         self::assertSame('Bearer test-key', $request->getHeaderLine('Authorization'));
         self::assertMatchesRegularExpression(
-            '#^compressor-php/0\.1\.0 \(php/\d+\.\d+\.\d+.*\)$#',
+            '#^compressor-php/' . preg_quote(Client::VERSION, '#') . ' \(php/\d+\.\d+\.\d+.*\)$#',
             $request->getHeaderLine('User-Agent'),
         );
         self::assertFalse($request->hasHeader('Idempotency-Key'), 'GET requests carry no idempotency key');
