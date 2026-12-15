@@ -368,6 +368,8 @@ Any other language can call the API directly; see the [documentation](https://co
 
 Questions and bug reports are welcome in this repository's issues, or through the [Help Center](https://compressor.app/help). When reporting a failed request, include the request ID from the error.
 
+To report a security problem, see [SECURITY.md](https://github.com/compressor-app/compressor-php/blob/main/SECURITY.md).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
