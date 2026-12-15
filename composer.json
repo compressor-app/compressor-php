@@ -3,7 +3,16 @@
     "description": "Official PHP SDK for the Compressor API: compress, convert and resize images, video, audio and documents.",
     "type": "library",
     "license": "MIT",
-    "keywords": ["compressor", "compression", "image", "video", "audio", "pdf", "api", "sdk"],
+    "keywords": [
+        "compressor",
+        "compression",
+        "image",
+        "video",
+        "audio",
+        "pdf",
+        "api",
+        "sdk"
+    ],
     "homepage": "https://compressor.app",
     "authors": [
         {
