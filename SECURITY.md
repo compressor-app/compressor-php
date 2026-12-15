@@ -8,7 +8,7 @@ Security fixes are released for the latest version. Please update before you rep
 
 Please do not open a public issue. Write to support@compressor.app with "Security" in the subject, and include:
 
-- the versions of this SDK, PHP and cURL or Guzzle, if you use it,
+- the versions of this SDK, PHP and Guzzle,
 - what an attacker could do, and how to reproduce it.
 
 Do not send API keys or files of your users. If an API key was exposed, delete it on the API Keys page of the [dashboard](https://app.compressor.app) first.
